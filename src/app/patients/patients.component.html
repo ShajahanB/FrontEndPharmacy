@@ -1,0 +1,92 @@
+<app-sidebar></app-sidebar>
+
+
+
+<div class="container mt-4" >
+  <form [formGroup]="patientForm" (ngSubmit)="onSubmit()" class="add-patient-form">
+
+   
+
+   <mat-form-field appearance="fill">
+    <mat-label>Patient ID</mat-label> 
+    <input   matInput placeholder="Placeholder" formControlName="patient_id" type="text">
+    <mat-icon matSuffix>sentiment_very_satisfied</mat-icon>
+    <mat-hint>Hint</mat-hint>
+  </mat-form-field>
+
+
+
+  <mat-form-field appearance="fill">
+    <mat-label>Patient Name</mat-label>
+    <input   matInput placeholder="Placeholder" formControlName="patient_name" type="text">
+    <mat-icon matSuffix>sentiment_very_satisfied</mat-icon>
+    <mat-hint>Hint</mat-hint>
+  </mat-form-field>
+
+
+  <mat-form-field appearance="fill">
+    <mat-label>Patient Age</mat-label>
+    <input matInput placeholder="Placeholder" formControlName="patient_age" type="text">  
+    <mat-icon matSuffix>sentiment_very_satisfied</mat-icon>
+    <mat-hint>Hint</mat-hint>
+  </mat-form-field>
+
+
+  <mat-form-field appearance="fill">
+    <mat-label>Patient Mobile</mat-label>
+    <input matInput placeholder="Placeholder" formControlName="patient_mobile" type="text">
+    <mat-icon matSuffix>sentiment_very_satisfied</mat-icon>
+    <mat-hint>Hint</mat-hint>
+  </mat-form-field>
+
+
+  <mat-form-field appearance="fill">
+    <mat-label>Remarks</mat-label>
+    <input matInput placeholder="Placeholder" formControlName="remarks" type="text">
+    <mat-icon matSuffix>sentiment_very_satisfied</mat-icon>
+    <mat-hint>Hint</mat-hint>
+  </mat-form-field>
+   
+   
+
+    
+     
+
+     <button type="submit">{{ isEditMode ? 'Update' : 'Add' }} Patient</button>
+    <button type="button" *ngIf="isEditMode" (click)="cancelEdit()">Cancel</button>
+  </form>
+
+  <hr />
+
+  <mat-card>
+  <mat-card-title>Patient Records</mat-card-title>
+  <mat-card-content>
+
+  <table border="1">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Number</th>
+        <th>Actions</th>
+        <th>Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let patient of patient; index as i">
+        <td>{{ patient.patient_id }}</td>
+        <td>{{ patient.patient_name }}</td>
+        <td>{{ patient.patient_age }}</td>
+        <td>{{ patient.patient_mobile }}</td>
+        <td>{{patient.remarks}}</td>
+        <td>
+          <button (click)="onEdit(patient)">Edit</button>
+          <button (click)="onDelete(patient.patient_id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+   </mat-card-content>
+</mat-card>
+</div>

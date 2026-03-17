@@ -1,0 +1,51 @@
+<div class="invoice-container">
+  <h2>Create Invoice</h2>
+
+  <div>
+    <label>Patient ID:</label>
+    <input [(ngModel)]="invoice.patientId" type="number" />
+  </div>
+
+  <div>
+    <label>Patient Name:</label>
+    <input [(ngModel)]="invoice.patientName" />
+  </div>
+
+  <div>
+    <label>Doctor Name:</label>
+    <input [(ngModel)]="invoice.doctorName" />
+  </div>
+
+  <h3>Add Medicines</h3>
+  <div>
+    <input placeholder="Drug Name" [(ngModel)]="newItem.drugName" (blur)="fetchDrug()" />
+    <input type="number" placeholder="Quantity" [(ngModel)]="newItem.quantity" (input)="calculateTotal()" />
+    <input type="number" placeholder="Price" [(ngModel)]="newItem.price" readonly />
+    <input type="number" placeholder="Total" [(ngModel)]="newItem.total" readonly />
+    <button (click)="addItem()">Add</button>
+  </div>
+
+  <table border="1" style="margin-top: 10px;">
+    <thead>
+      <tr>
+        <th>Medicine</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of invoice.items">
+        <td>{{ item.drugName}}</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.price }}</td>
+        <td>{{ item.total }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Total: {{ invoice.totalAmount }}</h3>
+
+  <button (click)="saveInvoice()">Save Invoice</button>
+</div>
+

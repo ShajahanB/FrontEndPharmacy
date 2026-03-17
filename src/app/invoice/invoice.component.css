@@ -1,0 +1,134 @@
+/* MAIN CONTAINER */
+.invoice-container {
+  width: 90%;
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 25px 30px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2ecec;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* HEADER */
+.invoice-container h2 {
+  text-align: center;
+  color: #0097A7; /* Medical Teal */
+  margin-bottom: 25px;
+  font-size: 28px;
+  letter-spacing: 0.5px;
+  font-weight: 700;
+}
+
+/* LABEL + INPUT FIELDS */
+.invoice-container div {
+  margin-bottom: 18px;
+}
+
+.invoice-container label {
+  font-weight: 600;
+  margin-right: 10px;
+  display: inline-block;
+  width: 150px;
+  color: #455A64; /* Hospital Gray */
+  font-size: 14px;
+}
+
+.invoice-container input {
+  padding: 8px 10px;
+  width: calc(100% - 170px);
+  max-width: 260px;
+  border: 1px solid #bcd4d6;
+  border-radius: 6px;
+  background: #f4f9f9; /* Soft medical background */
+  font-size: 14px;
+  transition: 0.3s ease;
+}
+
+.invoice-container input:focus {
+  border-color: #0097A7;
+  box-shadow: 0 0 6px rgba(0,151,167,0.3);
+  background: #ffffff;
+  outline: none;
+}
+
+/* SECTION TITLES */
+.invoice-container h3 {
+  margin-top: 30px;
+  color: #007c8a;
+  font-size: 22px;
+  border-left: 4px solid #0097A7;
+  padding-left: 10px;
+  font-weight: 600;
+}
+
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #d3e3e5;
+}
+
+table th, table td {
+  padding: 12px;
+  text-align: center;
+  border: 1px solid #dbe7e8;
+  font-size: 14px;
+}
+
+table th {
+  background: #0097A7;
+  color: white;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+table tr:nth-child(even) {
+  background: #f7fcfc;
+}
+
+/* BUTTON */
+button {
+  background: #0097A7;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 15px;
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+button:hover {
+  background: #006e78;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 520px) {
+
+  .invoice-container label {
+    width: 100%;
+    margin-bottom: 5px;
+  }
+
+  .invoice-container input {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  table th, table td {
+    font-size: 12px;
+    padding: 8px;
+  }
+
+  button {
+    width: 100%;
+  }
+}

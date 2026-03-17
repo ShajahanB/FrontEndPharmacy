@@ -1,0 +1,42 @@
+
+<app-sidebar></app-sidebar>
+
+<div class="form-container">
+<form #drugForm="ngForm" (ngSubmit)="saveDrug(drugForm)" class="drug-form">
+
+  <label>Drug Name:</label>
+  <input name="drug_name" [(ngModel)]="drug.drug_name" required />
+  
+  <label>Manufacturer:</label>
+  <input name="drug_manufacturer" [(ngModel)]="drug.drug_manufacturer" required />
+  
+  <label>Price:</label>
+  <input name="drug_price" type="number" [(ngModel)]="drug.drug_price" required />
+  
+  <label>Dosage (mg):</label>
+  <input name="drug_dosage" type="number" [(ngModel)]="drug.drug_dosage" required />
+  
+  <label>Quantity:</label>
+  <input name="drug_quantity" type="number" [(ngModel)]="drug.drug_quantity" required />
+  
+  <label>Expiry Year:</label>
+  <input name="drug_expirydate" type="number" [(ngModel)]="drug.drug_expirydate" required />
+
+  <button type="submit" mat-raised-button color="primary">Save</button>
+
+
+  <div *ngIf="message">{{ message }}</div>
+</form>
+
+
+
+<!--<h3>Drug List</h3>
+<ul>
+  <li *ngFor="let d of drugs">
+    {{ d.drug_name }} - {{ d.drug_manufacturer }} - ₹{{ d.drug_price }}
+    <button mat-button color="accent" (click)="editDrug(d)">Edit</button>
+    <button mat-button color="warn" (click)="deleteDrug(d.drug_name)">Delete</button>
+  </li>
+</ul>-->
+
+</div>
